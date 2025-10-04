@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SchoolHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login Section (tampil pertama) -->
+  <div class="login-container" id="login-section">
+    <h2>Masuk ke SchoolHub</h2>
+    <form id="loginForm">
+      <label for="username">Nama Pengguna</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Kata Sandi</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Masuk</button>
+    </form>
+    <div class="link">
+      <p>Belum punya akun? <a href="#">Daftar Sekarang</a></p>
+    </div>
+  </div>
+
+  <!-- Beranda Section (disembunyikan dulu) -->
+  <div id="beranda-section" style="display: none;">
+    <header>
+      <div class="logo">📘 SchoolHub</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#">Forum</a></li>
+          <li><a href="#">Galeri</a></li>
+          <li><a href="#">Event</a></li>
+          <li><a href="#">Profil</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Selamat datang di SchoolHub!</h1>
+      <p>Tempat kolaborasi dan kreativitas siswa di satu tempat</p>
+      <div class="btn-group">
+        <button class="btn btn-primary">Gabung Sekarang</button>
+        <button class="btn btn-secondary">Lihat Karya</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Script untuk transisi login ke beranda -->
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Mencegah reload
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("beranda-section").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
